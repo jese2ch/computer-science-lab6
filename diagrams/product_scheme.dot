@@ -1,0 +1,28 @@
+digraph portal {
+graph [bgcolor="white",fontname="DejaVu Sans",rankdir=TB,pad=.24,nodesep=.45,ranksep=.5,compound=true,labelloc=t,label="ОТКРЫТЫЙ РАЙОН   /   Публикация новости\nУчебная модель портала на Drupal\n ",fontsize=19,fontcolor="#152f48"]
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=13,margin=".18,.12",color="#b0c5db",fillcolor="white",fontcolor="#16344c"]
+edge [fontname="DejaVu Sans",fontsize=11,color="#516c87",fontcolor="#334e68",arrowsize=.72]
+author[label="Автор"]; editor[label="Редактор"]; visitor[label="Читатель"]
+subgraph cluster_product {
+label="Интерфейс портала";style="rounded,filled";color="#c4dff8";fillcolor="#eff7ff";fontsize=14;margin=17
+form[label="Форма новости"];review[label="Очередь проверки"];list[label="Лента раздела"];card[label="Страница новости"]
+{rank=same;form;review;list;card}
+list->card[label=" открыть"]
+}
+subgraph cluster_core {
+label="Механизмы Drupal";style="rounded,filled";color="#96d1cb";fillcolor="#e5f6f3";fontsize=14;margin=17
+mod[label="Права и модерация\nWorkflows + Content Moderation"];views[label="Views\nОтбор и сортировка"];api[label="JSON:API\nДоступ на чтение"]
+{rank=same;mod;views;api}
+}
+subgraph cluster_data {
+label="Данные портала";style="rounded,filled";color="#c9c4ef";fillcolor="#f3f1fc";fontsize=14;margin=16
+news[label="Новость и её редакции"];sect[label="Проект организации"]
+{rank=same;news;sect}
+news->sect[label=" ссылка на проект"]
+}
+ext[label="Внешний сервис рассылок\nПредлагаемая интеграция",fillcolor="#fff2d8",color="#eabf71",style="filled,rounded,dashed"]
+author->form;editor->review;visitor->list
+form->mod[label=" черновик"];review->mod[label=" решение"];mod->news[label=" сохранить версию"]
+list->views[dir=both,label=" запрос и список"];news->views[label=" опубликованные"];news->card[label=" текст",constraint=false];news->api[label=" доступные записи",constraint=false]
+api->ext[dir=both,label=" запрос / ответ"]
+}
